@@ -19,16 +19,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
         </div>
       </section>
 
-      <section class="video-section" aria-labelledby="videos-heading">
-        <p class="eyebrow" id="videos-heading">Performances</p>
-        <div class="video-grid">
-          {videos.map((v) => (
+      <section class="video-section" aria-labelledby="shorts-heading">
+        <p class="eyebrow" id="shorts-heading">Shorts</p>
+        <div class="short-grid">
+          {shorts.map((v) => (
             <article class="video-card">
               <h2>{v.title}</h2>
-              <div class="video-frame">
+              <div class="video-frame short-frame">
                 <iframe
                   src={`https://www.youtube-nocookie.com/embed/${v.id}`}
-                  title={`${v.title}, video`}
+                  title={`${v.title}, short video`}
                   loading="lazy"
                   allow="encrypted-media; picture-in-picture; fullscreen"
                   referrerpolicy="strict-origin-when-cross-origin"
@@ -40,16 +40,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
         </div>
       </section>
 
-      <section class="video-section short-section" aria-labelledby="shorts-heading">
-        <p class="eyebrow" id="shorts-heading">Shorts</p>
-        <div class="short-grid">
-          {shorts.map((v) => (
+      <section class="video-section" aria-labelledby="videos-heading">
+        <p class="eyebrow" id="videos-heading">Performances</p>
+        <div class="video-grid">
+          {videos.map((v) => (
             <article class="video-card">
               <h2>{v.title}</h2>
-              <div class="video-frame short-frame">
+              <div class="video-frame">
                 <iframe
                   src={`https://www.youtube-nocookie.com/embed/${v.id}`}
-                  title={`${v.title}, short video`}
+                  title={`${v.title}, video`}
                   loading="lazy"
                   allow="encrypted-media; picture-in-picture; fullscreen"
                   referrerpolicy="strict-origin-when-cross-origin"

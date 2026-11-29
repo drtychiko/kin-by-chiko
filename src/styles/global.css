@@ -441,7 +441,7 @@ img {
   border: 0;
 }
 
-.short-section {
+.video-section + .video-section {
   padding-top: 0;
 }
 
@@ -456,7 +456,7 @@ img {
 }
 
 /* Keep the video frames in a row level when a title wraps to two lines. */
-.short-grid .video-card h2 {
+.video-card h2 {
   min-height: 2.2em;
 }
 
@@ -476,7 +476,7 @@ img {
     max-width: 340px;
   }
 
-  .short-grid .video-card h2 {
+  .video-card h2 {
     min-height: 0;
   }
 }
