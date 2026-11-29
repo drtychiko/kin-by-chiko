@@ -1,0 +1,56 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { videos } from "../data/videos.js";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<Layout
+  title="Watch | Kin by Chiko"
+  description="Watch songs and performances by Ty Chiko, collected in one place."
+>
+  <main>
+    <div class="about-page">
+      <section class="about-hero about-hero-textonly">
+        <div class="about-hero-text">
+          <p class="eyebrow">Watch</p>
+          <h1>Press play.</h1>
+          <p>Songs and performances by Ty Chiko, collected in one place.</p>
+        </div>
+      </section>
+
+      <section class="video-section" aria-label="Videos">
+        <div class="video-grid">
+          {videos.map((v) => (
+            <article class="video-card">
+              <h2>{v.title}</h2>
+              <div class="video-frame">
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${v.id}`}
+                  title={`${v.title}, video`}
+                  loading="lazy"
+                  allow="encrypted-media; picture-in-picture; fullscreen"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-nav">
+        <a href={`${base}/`}>Home</a>
+        <a href={`${base}/about/`}>About</a>
+        <a href={`${base}/teaching/`}>Teaching</a>
+        <a href={`${base}/watch/`}>Watch</a>
+        <a href={`${base}/gatherings/`}>Gatherings</a>
+        <a href={`${base}/contact/`}>Contact</a>
+      </div>
+
+      <p class="footer-credit">© 2026 Kin by Chiko</p>
+    </footer>
+  </main>
+</Layout>
