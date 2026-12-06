@@ -48,7 +48,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
               <h2>{v.title}</h2>
               <div class="video-frame">
                 <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${v.id}`}
+                  src={v.vimeo
+                    ? `https://player.vimeo.com/video/${v.vimeo}&dnt=1`
+                    : `https://www.youtube-nocookie.com/embed/${v.id}`}
                   title={`${v.title}, video`}
                   loading="lazy"
                   allow="encrypted-media; picture-in-picture; fullscreen"
