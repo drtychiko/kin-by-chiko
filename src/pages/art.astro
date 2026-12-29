@@ -1,0 +1,56 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { artworks } from "../data/artworks.js";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<Layout
+  title="Art | Kin by Chiko"
+  description="Visual art by Ty Chiko."
+>
+  <main>
+    <div class="about-page">
+      <section class="about-hero about-hero-textonly">
+        <div class="about-hero-text">
+          <p class="eyebrow">Art</p>
+          <h1>Look closely.</h1>
+          <p>Visual art by Ty Chiko.</p>
+        </div>
+      </section>
+
+      <section class="art-section" aria-labelledby="art-heading">
+        <p class="eyebrow" id="art-heading">Selected work</p>
+        {artworks.length > 0 ? (
+          <div class="art-grid">
+            {artworks.map((a) => (
+              <figure class="art-card">
+                <img src={`${base}/images/art/${a.image}`} alt={a.alt} loading="lazy" />
+                <figcaption>
+                  <span class="art-title">{a.title}</span>
+                  {a.details && <span class="art-details">{a.details}</span>}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        ) : (
+          <p class="art-empty">New work is on its way.</p>
+        )}
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-nav">
+        <a href={`${base}/`}>Home</a>
+        <a href={`${base}/about/`}>About</a>
+        <a href={`${base}/teaching/`}>Teaching</a>
+        <a href={`${base}/watch/`}>Watch</a>
+        <a href={`${base}/art/`}>Art</a>
+        <a href={`${base}/gatherings/`}>Gatherings</a>
+        <a href={`${base}/contact/`}>Contact</a>
+      </div>
+
+      <p class="footer-credit">© 2026 Kin by Chiko</p>
+    </footer>
+  </main>
+</Layout>
